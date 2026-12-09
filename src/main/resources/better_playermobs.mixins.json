@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "net.bili114514.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "PlayermobEntityMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "better_playermobs.mixins.refmap.json"
+  }

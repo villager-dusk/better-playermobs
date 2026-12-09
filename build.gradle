@@ -1,0 +1,96 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = "https://repo.spongepowered.org/maven" }
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.spongepowered.mixin'
+apply plugin: 'eclipse'
+
+version = '1.0'
+group = 'com.yourname.modid'
+archivesBaseName = 'modid'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.19.2'
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            args '-mixin.config=better_playermobs.mixins.json'
+            mods {
+                examplemod {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        server {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            args '-mixin.config=better_playermobs.mixins.json'
+            mods {
+                examplemod {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "better_playermobs.mixins.refmap.json"
+    config "better_playermobs.mixins.json"
+}
+
+repositories {
+    flatDir {
+        dir 'libs'
+    }
+}
+repositories {
+    maven {
+        url "https://cursemaven.com"
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.19.2-43.4.1'
+    //implementation fg.deobf("libs:Epicfight19.5.26:1.0.0")
+    //implementation fg.deobf("libs:better_playermobs1.19:1.0.0")
+    //implementation fg.deobf("libs:VL:1.0.0")
+    //implementation fg.deobf("curse.maven:epic-fight-indestructible-915201:5717022")
+    implementation fg.deobf("curse.maven:player-mobs-430513:5640482")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    //implementation fg.deobf("curse.maven:lan-server-properties-387365:3900754")
+    //implementation fg.deobf("libs:oculus-mc1.19.2-1.6.9:1.0.0")
+    //implementation fg.deobf("curse.maven:rubidium-574856:4763255")
+    //implementation fg.deobf("libs:embeddium-0.3.18.1+mc1.19.2byd:1.0.0")
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+if (file('mcreator.gradle').exists()) {
+    apply from: 'mcreator.gradle'
+}
+

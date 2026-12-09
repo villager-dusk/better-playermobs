@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="better_playermobs"
+version="1.0.0"
+displayName="Better-Playermobs"
+credits="114514"
+displayURL="127.0.0.1:25565"
+authors="Mark"
+
+[[dependencies.better_playermobs]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.19.2]"
+    ordering="NONE"
+    side="BOTH"
+
+
+
+
