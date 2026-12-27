@@ -14,28 +14,28 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.Random;
 
 public class PlayermobsSpawn {
     public static void execute(LevelAccessor world, Entity entity) {
+        if (entity == null || world.isClientSide())
+            return;
+        MinecraftServer server = world.getServer();
+        if (server == null)
+            return;
         Random random = new Random();
         int byd = random.nextInt(11);
-        if (entity == null)
-            return;
         entity.setCustomName(Component.literal(entity.getDisplayName().getString()));
         entity.setCustomNameVisible(true);
         /*----------------------------------*/
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         ServerLevel overworld = server.getLevel(ServerLevel.OVERWORLD);
         GameProfile profile = new GameProfile(entity.getUUID(), entity.getDisplayName().getString());
         ServerPlayer fakePlayer = FakePlayerFactory.get(overworld, profile);
         ClientboundPlayerInfoPacket addPacket = new ClientboundPlayerInfoPacket(ClientboundPlayerInfoPacket.Action.ADD_PLAYER, new ServerPlayer[]{fakePlayer});
         server.getPlayerList().broadcastAll(addPacket);
         /*----------------------------------*/
-        if (!world.isClientSide() && world.getServer() != null)
-            world.getServer().getPlayerList().broadcastSystemMessage(Component.literal(entity.getDisplayName().getString() + " joined the game").withStyle(ChatFormatting.YELLOW), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal(entity.getDisplayName().getString() + " joined the game").withStyle(ChatFormatting.YELLOW), false);
         if(byd == 1){
             ((entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY)).enchant(Enchantments.ALL_DAMAGE_PROTECTION, 1);
         }

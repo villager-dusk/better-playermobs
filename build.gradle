@@ -13,9 +13,9 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'org.spongepowered.mixin'
 apply plugin: 'eclipse'
 
-version = '1.0'
-group = 'com.yourname.modid'
-archivesBaseName = 'modid'
+version = '1.0.0'
+group = 'net.bili114514'
+archivesBaseName = 'better_playermobs'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -33,7 +33,7 @@ minecraft {
             property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
             args '-mixin.config=better_playermobs.mixins.json'
             mods {
-                examplemod {
+                better_playermobs {
                     source sourceSets.main
                 }
             }
@@ -48,7 +48,7 @@ minecraft {
             property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
             args '-mixin.config=better_playermobs.mixins.json'
             mods {
-                examplemod {
+                better_playermobs {
                     source sourceSets.main
                 }
             }

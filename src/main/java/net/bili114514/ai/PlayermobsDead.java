@@ -15,15 +15,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 public class PlayermobsDead {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-        if (entity == null) {
+        if (entity == null || world.isClientSide()) {
+            return;
+        }
+        MinecraftServer server = world.getServer();
+        if (server == null) {
             return;
         }
         GameProfile profile = new GameProfile(entity.getUUID(), entity.getDisplayName().getString());
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         ServerLevel overworld = server.getLevel(ServerLevel.OVERWORLD);
         ServerPlayer fakePlayer = FakePlayerFactory.get(overworld, profile);
         ClientboundPlayerInfoPacket removePacket = new ClientboundPlayerInfoPacket(
@@ -65,7 +67,6 @@ public class PlayermobsDead {
                 _level.addFreshEntity(entityToSpawn);
             }
         }
-        if (!world.isClientSide() && world.getServer() != null)
-            world.getServer().getPlayerList().broadcastSystemMessage(Component.literal(entity.getDisplayName().getString() + " left the game").withStyle(ChatFormatting.YELLOW), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal(entity.getDisplayName().getString() + " left the game").withStyle(ChatFormatting.YELLOW), false);
     }
 }

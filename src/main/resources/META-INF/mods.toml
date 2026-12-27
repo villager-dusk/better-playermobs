@@ -7,7 +7,7 @@ modId="better_playermobs"
 version="1.0.0"
 displayName="Better-Playermobs"
 credits="114514"
-displayURL="127.0.0.1:25565"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/better-player-mobs"
 authors="Mark"
 
 [[dependencies.better_playermobs]]
@@ -15,6 +15,13 @@ authors="Mark"
     mandatory=true
     versionRange="[1.19.2]"
     ordering="NONE"
+    side="BOTH"
+
+[[dependencies.better_playermobs]]
+    modId="player_mobs"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
     side="BOTH"
 
 

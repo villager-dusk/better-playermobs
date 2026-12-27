@@ -15,7 +15,6 @@ public class Handler {
     public static void onEntityDeath(LivingDeathEvent event) {
         LivingEntity entity = event.getEntity();
         if(entity instanceof PlayerMobEntity){
-            System.err.println("success");
             PlayermobsDead.execute(entity.getLevel(), entity.getX(),entity.getY(),entity.getZ(),entity);
         }
     }
